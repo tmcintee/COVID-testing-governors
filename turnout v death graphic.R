@@ -26,6 +26,9 @@ g_cor <- ggplot(state_infec,aes(x = Last_gov_turnout, y = 100000*death/populatio
 
 ggpubr::ggarrange(nrow = 1,g_cov + labs(title = "COVID-19 deaths per capita"),g_cor,g_turnout + labs(title = "Turnout in last gubernatorial election"))
 
+
+state_infec <- state_infec %>%
+	mutate(election = factor(election, levels = c("Midterm","Off-year","Biennial","Presidential")))
 # Model 
 cov_model = lm(1e5*(death/population) ~ Last_gov_turnout +  density, data = state_infec)
 dens_model = lm(1e5*(death/population) ~ density, data = state_infec)
@@ -33,12 +36,12 @@ dens_model = lm(1e5*(death/population) ~ density, data = state_infec)
 turn_model = lm(1e5*(death/population) ~ Last_gov_turnout, data = state_infec)
 # Model 2: Turnout + 2020 election
 turn_model_2 = lm(1e5*(death/population) ~ Last_gov_turnout + 
-		(election == "Midterm"|election =="Biennial"), data = state_infec)
+		(election == "Presidential"|election =="Biennial"), data = state_infec)
 turn_model_3 = lm(1e5*(death/population) ~ Last_gov_turnout + 
 		election, data = state_infec)
 # Add partisanship
 turn_model_4 = lm(1e5*(death/population) ~ Last_gov_turnout + 
-		(election == "Midterm"|election =="Biennial") +
+		(election == "Presidential"|election =="Biennial") +
 		current, 
 	data = state_infec)
 turn_model_5 = lm(1e5*(death/population) ~ Last_gov_turnout + 

@@ -26,7 +26,8 @@ excess_deaths <- aamr %>%
 		excess_death_rate_aamr = (Age.Adjusted.Rate - adjusted_death_rate),
 		excess_death_rate = 1e5 * (Deaths - linear_death) / population,
 		excess_death_rate_mean = 1e5 * (Deaths - average_death) / population,
-		Crude.Rate.Check = excess_deaths / population)
+		Crude.Rate.Check = excess_deaths / population,
+		election = factor(election, levels = c("Midterm","Off-year","Presidential","Biennial")))
 summary_excess <- function(df)
 {
 	return (df %>%
@@ -56,12 +57,12 @@ excess_death_parties_2020 <- excess_deaths %>%
 turn_model_6 = lm(1e5*(excess_deaths/population) ~ Last_gov_turnout, data = excess_deaths)
 # Model 2: Turnout + 2020 election
 turn_model_7 = lm(1e5*(excess_deaths/population) ~ Last_gov_turnout + 
-		(election == "Midterm"|election =="Biennial"), data = excess_deaths)
+		(election == "Presidential"|election =="Biennial"), data = excess_deaths)
 turn_model_8 = lm(1e5*(excess_deaths/population) ~ Last_gov_turnout + 
 		election, data = excess_deaths)
 # Add partisanship
 turn_model_9 = lm(1e5*(excess_deaths/population) ~ Last_gov_turnout + 
-		(election == "Midterm"|election =="Biennial") +
+		(election == "Presidential"|election =="Biennial") +
 		current, 
 	data = excess_deaths)
 turn_model_10 = lm(1e5*(excess_deaths/population) ~ Last_gov_turnout + 
