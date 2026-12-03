@@ -1,3 +1,5 @@
+require(tidyverse)
+
 death_hispanic <- read.csv("death_hispanic_supplement.csv")
 hispanic_baseline <- death_hispanic %>%
 	group_by(State,Hispanic.Origin) %>%

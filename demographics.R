@@ -1,6 +1,7 @@
 require(tidycensus)
 require(dplyr)
 require(tidyr)
+require(readr)
 
 # Variable dictionary: one row per variable
 var_dict <- tibble::tribble(~var_name, ~variable,

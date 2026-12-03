@@ -1,3 +1,4 @@
+require(tidyverse)
 # load("C:/repos/COVID-testing-governors/statecapacitydata_final.RData")
 state_key <- data.frame(state.name = state.name, state = state.abb)
 state_capacity <- sc_data_master %>%

@@ -1,3 +1,6 @@
+require(tidyverse)
+require(ggpubr)
+require(fiftystater)
 require(electoralanalysis)
 max_DR = max(state_infec$death/state_infec$population)
 max_TR = max(state_infec$Last_gov_turnout)

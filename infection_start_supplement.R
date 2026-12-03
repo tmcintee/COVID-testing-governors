@@ -1,3 +1,6 @@
+require(tidyverse)
+require(broom)
+
 infec_start <- read.csv("infection_early.csv") %>%
 	inner_join(state_elec)
 start_elec <- infec_start %>% 

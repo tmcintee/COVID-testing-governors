@@ -1,4 +1,5 @@
 require(tidyverse)
+require(ggpubr)
 source("covid_data_source.R")
 state_infec_time <- get_covidtracking_data()
 state_pop <- read_csv("state populations.csv")

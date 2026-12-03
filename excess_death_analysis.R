@@ -1,3 +1,5 @@
+require(tidyverse)
+
 aamr <- read.csv("AAMR_by_state.csv") %>%
 	select(-Population)
 state_elec <- read_csv("state elections.csv")
